@@ -11,12 +11,14 @@ from pathlib import Path
 from typing import Any
 
 import uvicorn
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 sys.path.insert(0, str(Path(__file__).parent))
+load_dotenv()  # Load .env file for local dev (no-op in production where env vars are set directly)
 
 from core.models import DebugSession, FixCandidate
 from core.orchestrator import Orchestrator, save_report
